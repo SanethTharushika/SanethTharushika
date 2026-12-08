@@ -26,6 +26,14 @@ def generate_profile():
         stats = json.loads(
             STATS_FILE.read_text(encoding="utf-8")
         )
+        # Load generated portrait
+    
+        portrait_data = ""
+
+    if PORTRAIT_FILE.exists():
+        portrait_data = base64.b64encode(
+            PORTRAIT_FILE.read_bytes()
+        ).decode("utf-8")
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
     width="1000" height="680" viewBox="0 0 1000 680">

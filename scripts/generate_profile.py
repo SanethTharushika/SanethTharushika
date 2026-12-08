@@ -1,3 +1,5 @@
+
+import base64
 import json
 from pathlib import Path
 from datetime import datetime
@@ -5,10 +7,12 @@ from datetime import datetime
 # Project paths
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "pins"
+
 OUTPUT_FILE = OUTPUT_DIR / "profile.svg"
 STATS_FILE = OUTPUT_DIR / "stats.json"
+PORTRAIT_FILE = ROOT_DIR / "assets" / "generated" / "portrait.png"
 
-# Create output directory if it does not exist
+# Create output directory
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Current date
@@ -25,6 +29,48 @@ def generate_profile():
             STATS_FILE.read_text(encoding="utf-8")
         )
 
+    # Load generated portrait
+    portrait_data = ""
+
+    if PORTRAIT_FILE.exists():
+        portrait_data = base64.b64encode(
+            PORTRAIT_FILE.read_bytes()
+        ).decode("utf-8")
+
+        portrait_svg = f'''
+        <image
+            href="data:image/png;base64,{portrait_data}"
+            x="182"
+            y="227"
+            width="136"
+            height="136"
+            preserveAspectRatio="xMidYMid slice"
+            clip-path="url(#portraitClip)"
+        />
+
+        <circle cx="250" cy="295" r="68"
+            fill="none"
+            stroke="#22d3ee"
+            stroke-width="2"
+            filter="url(#glow)"/>
+        '''
+    else:
+        portrait_svg = '''
+        <circle cx="250" cy="295" r="68"
+            fill="#102d46"
+            stroke="#22d3ee"
+            stroke-width="2"/>
+
+        <text x="250" y="300"
+            text-anchor="middle"
+            fill="#22d3ee"
+            font-size="12"
+            font-family="monospace">
+            NO PORTRAIT
+        </text>
+        '''
+
+    # Generate SVG dashboard
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
     width="1000" height="680" viewBox="0 0 1000 680">
 
@@ -53,6 +99,10 @@ def generate_profile():
                 <feMergeNode in="SourceGraphic"/>
             </feMerge>
         </filter>
+
+        <clipPath id="portraitClip">
+            <circle cx="250" cy="295" r="68"/>
+        </clipPath>
     </defs>
 
     <!-- Background -->
@@ -113,16 +163,8 @@ def generate_profile():
         [ USER_PROFILE ]
     </text>
 
-    <!-- Placeholder portrait -->
-    <circle cx="250" cy="295" r="68"
-        fill="#102d46" stroke="#06b6d4"
-        stroke-width="2"/>
-
-    <circle cx="250" cy="274" r="25"
-        fill="#38bdf8" opacity="0.8"/>
-
-    <path d="M205 340 Q250 295 295 340 L310 365 L190 365 Z"
-        fill="#38bdf8" opacity="0.8"/>
+    <!-- Custom cyberpunk portrait -->
+    {portrait_svg}
 
     <text x="250" y="405"
         text-anchor="middle"
@@ -243,20 +285,19 @@ def generate_profile():
         [ GITHUB_STATISTICS ]
     </text>
 
-    
-<g font-family="monospace" text-anchor="middle">
-    <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
-    <text x="170" y="592" fill="#f8fafc" font-size="20">{stats.get("repositories", "--")}</text>
+    <g font-family="monospace" text-anchor="middle">
+        <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
+        <text x="170" y="592" fill="#f8fafc" font-size="20">{stats.get("repositories", "--")}</text>
 
-    <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
-    <text x="390" y="592" fill="#f8fafc" font-size="20">{stats.get("stars", "--")}</text>
+        <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
+        <text x="390" y="592" fill="#f8fafc" font-size="20">{stats.get("stars", "--")}</text>
 
-    <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
-    <text x="610" y="592" fill="#f8fafc" font-size="20">{stats.get("followers", "--")}</text>
+        <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
+        <text x="610" y="592" fill="#f8fafc" font-size="20">{stats.get("followers", "--")}</text>
 
-    <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
-    <text x="830" y="592" fill="#f8fafc" font-size="20">{stats.get("following", "--")}</text>
-</g>
+        <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
+        <text x="830" y="592" fill="#f8fafc" font-size="20">{stats.get("following", "--")}</text>
+    </g>
 
     <!-- Footer -->
     <text x="55" y="630"
@@ -276,10 +317,11 @@ def generate_profile():
 
     </svg>'''
 
+    # Save SVG file
     OUTPUT_FILE.write_text(svg, encoding="utf-8")
 
     print("Developer dashboard generated successfully!")
-    print(f"Output: {{OUTPUT_FILE}}")
+    print(f"Output: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

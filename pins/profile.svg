@@ -26,6 +26,10 @@
                 <feMergeNode in="SourceGraphic"/>
             </feMerge>
         </filter>
+
+        <clipPath id="portraitClip">
+            <circle cx="250" cy="295" r="68"/>
+        </clipPath>
     </defs>
 
     <!-- Background -->
@@ -86,16 +90,24 @@
         [ USER_PROFILE ]
     </text>
 
-    <!-- Placeholder portrait -->
-    <circle cx="250" cy="295" r="68"
-        fill="#102d46" stroke="#06b6d4"
-        stroke-width="2"/>
+    <!-- Custom cyberpunk portrait -->
+    
+        <image
+            href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAKS0lEQVR4nO3dv4oVZxyA4bOJYArJNnbprSSYTgQLG2/BG0kgJFiFhEC8Ecu0QkghSDpFvAUvYCGFASXpkt2zcNyTM3Pmz/s8XUQ24+zZffnxffPNyfWbtzYA9Hwy9QUAMA0BAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIi6NvhXPL13f/CvCcDZi+fD3gQTAECUAABECQBAlAAARA2/CDz2qgVAxOnIe2pMAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAEDX6URAf9cXvfwz41d4+uDvgVwM42q+v4/8GMwEARAkAQJQAAEQJAEDU9IvAsMNnn174iL778N7tgqGYAACiBAAgSgAAogQAIMoiMDNa4x3871s0hh1MAABRAgAQJQAAUQIAECUAAFF2AXFU+27jmfx/Zx8RK2YCAIgSAIAoAQCIEgCAKIvALHiN9wgcPsGKmQAAogQAIEoAAKIEACBq+iW7tw/uTn0J/H/rW/U9kEXjlLcL//VlAgCIEgCAKAEAiBIAgCgBAIiyhYNdbPKZ+R32ugIOYQIAiBIAgCgBAIgSAIAoi8B1lnkXzckTHMIEABAlAABRAgAQJQAAURaBWyz5Av8yAQBECQBAlAAARAkAQJQAAETZBbQ29vlw9Y+H1wnEmQAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKI8CQxdl58b92xwigkAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACDK+wDWdp47DPiJ8nqAdTMBAEQJAECUAABECQBAlAAARNlDAv/567uf97od13/61u1juUwAAFECABAlAABRAgAQZRGYln2XeQ/8aktfJXYyxLqZAACiBAAgSgAAogQAIMoiMKsy7Brv4Va/SsyimQAAogQAIEoAAKIEACBKAACi7AJi2ea27efA67cpiGMyAQBECQBAlAAARAkAQJRFYGZt6Wu8Kzs6Yuv1AJvN5t2H9xNdCwMwAQBECQBAlAAARAkAQJRFYKZUW+Md+455kJi9mAAAogQAIEoAAKIEACBKAACi7AJiXPb5THu3x94XtHU4hJMhlsUEABAlAABRAgAQJQAAURaBGZIl37lxdAQ7mAAAogQAIEoAAKIEACDKIjD7scy7Jsd/cphZMQEARAkAQJQAAEQJAECUAABE2QW0MFvHr4/Nnp+are/4vpuCvB5gWUwAAFECABAlAABRAgAQZRG4zjIvV/94OChiZUwAAFECABAlAABRAgAQZRG4xZIvo35+tlaJLz+4/u7De9+C+TABAEQJAECUAABECQBAlAAARNkFtDb2+TChrU0+R359BfsyAQBECQBAlAAARAkAQJQlmmWbfMn3zu2H014A571682xWN8TBDzNnAgCIEgCAKAEAiBIAgCiLwAuztap2Mt2VAEtnAgCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgChHQXBULx99OewX/Orp6816/4Fz+9exMiYAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAo7wNYtr9/+HrrT04eP5noWii6/AlkQUwAAFECABAlAABRAgAQZRGYo1r9W85X/w9kTUwAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABR3gew8pd0e0c84326WDoTAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARDkKYuWcDMGAnx9WxgQAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRjoKoP9l/8vjJRNfCHDn7IcUEABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQ5UngOm+NL/Pcb5wJACBKAACiBAAgSgAAogQAIMouIC6wKWjdbPvhPBMAQJQAAEQJAECUAABEWQRmFy+RXzqrvuxgAgCIEgCAKAEAiBIAgCiLwBy2qPj09SF38NWbZ74B5925/fCQG2LJl72YAACiBAAgSgAAogQAIEoAAKLsAuIgLx99ef4/Tx4/cUOPuS3Kth8OYQIAiBIAgCgBAIgSAIAoi8AMyfsDxmbVlwGZAACiBAAgSgAAogQAIMoiMFMuWnpyeK/bBcMyAQBECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBA1LWpL4C0z3/7depLmJezqS+AFBMAQJQAAEQJAECUAABEWQRmXKf37rvFA96usxfP3U+GYgIAiBIAgCgBAIgSAIAoAQCIsguI/djVs6z7b9cQO5gAAKIEACBKAACiBAAgyiIwF1jjTX1DLRHHmQAAogQAIEoAAKIEACDKInCLNV72+jxYJV43EwBAlAAARAkAQJQAAEQJAECUXUBrY58Px/w42Sa0aCYAgCgBAIgSAIAoAQCIsgg8dxZ1mTMvqV80EwBAlAAARAkAQJQAAERZBJ6YNV5SvKR+VkwAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQ5SiIY3P2A1z9p8NL50dlAgCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgChHQYzLwQ8w4E+QkyGGZQIAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIjyJPDAPPoL4/Fg8LBMAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAEOUoiEM5+wHm89PnrfF7MQEARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUoyD24+AHWNBPqJMhdjMBAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABEeRL4Izz6C8vlweDdTAAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABDlKIhtzn6Azk/32YvnmzATAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARNWPgnDwA5SdXjwconYyhAkAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACAq9ySwR3+BK/5+OFv7g8EmAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiLq2+qMXbvz4y7QXACzUjUt/8uf332xWxAQAECUAAFECABAlAABRwy8Cz+0E7cvLOADr+P12IBMAQJQAAEQJAECUAABECQBA1Mn1m7emvgYAJmACAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIBN0z+A+BN0vbjCdAAAAABJRU5ErkJggg=="
+            x="182"
+            y="227"
+            width="136"
+            height="136"
+            preserveAspectRatio="xMidYMid slice"
+            clip-path="url(#portraitClip)"
+        />
 
-    <circle cx="250" cy="274" r="25"
-        fill="#38bdf8" opacity="0.8"/>
-
-    <path d="M205 340 Q250 295 295 340 L310 365 L190 365 Z"
-        fill="#38bdf8" opacity="0.8"/>
+        <circle cx="250" cy="295" r="68"
+            fill="none"
+            stroke="#22d3ee"
+            stroke-width="2"
+            filter="url(#glow)"/>
+        
 
     <text x="250" y="405"
         text-anchor="middle"
@@ -216,27 +228,26 @@
         [ GITHUB_STATISTICS ]
     </text>
 
-    
-<g font-family="monospace" text-anchor="middle">
-    <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
-    <text x="170" y="592" fill="#f8fafc" font-size="20">8</text>
+    <g font-family="monospace" text-anchor="middle">
+        <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
+        <text x="170" y="592" fill="#f8fafc" font-size="20">8</text>
 
-    <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
-    <text x="390" y="592" fill="#f8fafc" font-size="20">1</text>
+        <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
+        <text x="390" y="592" fill="#f8fafc" font-size="20">1</text>
 
-    <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
-    <text x="610" y="592" fill="#f8fafc" font-size="20">1</text>
+        <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
+        <text x="610" y="592" fill="#f8fafc" font-size="20">1</text>
 
-    <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
-    <text x="830" y="592" fill="#f8fafc" font-size="20">1</text>
-</g>
+        <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
+        <text x="830" y="592" fill="#f8fafc" font-size="20">1</text>
+    </g>
 
     <!-- Footer -->
     <text x="55" y="630"
         fill="#475569"
         font-size="11"
         font-family="monospace">
-        GENERATED: 2026-12-08
+        GENERATED: 2026-12-09
     </text>
 
     <text x="945" y="630"

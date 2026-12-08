@@ -216,19 +216,20 @@
         [ GITHUB_STATISTICS ]
     </text>
 
-    <g font-family="monospace" text-anchor="middle">
-        <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
-        <text x="170" y="592" fill="#f8fafc" font-size="20">--</text>
+    
+<g font-family="monospace" text-anchor="middle">
+    <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
+    <text x="170" y="592" fill="#f8fafc" font-size="20">8</text>
 
-        <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
-        <text x="390" y="592" fill="#f8fafc" font-size="20">--</text>
+    <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
+    <text x="390" y="592" fill="#f8fafc" font-size="20">1</text>
 
-        <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
-        <text x="610" y="592" fill="#f8fafc" font-size="20">--</text>
+    <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
+    <text x="610" y="592" fill="#f8fafc" font-size="20">1</text>
 
-        <text x="830" y="570" fill="#64748b" font-size="12">CONTRIBUTIONS</text>
-        <text x="830" y="592" fill="#f8fafc" font-size="20">--</text>
-    </g>
+    <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
+    <text x="830" y="592" fill="#f8fafc" font-size="20">1</text>
+</g>
 
     <!-- Footer -->
     <text x="55" y="630"

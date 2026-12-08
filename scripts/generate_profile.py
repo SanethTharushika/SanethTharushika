@@ -1,3 +1,4 @@
+import base64
 import json
 from pathlib import Path
 from datetime import datetime
@@ -7,6 +8,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "pins"
 OUTPUT_FILE = OUTPUT_DIR / "profile.svg"
 STATS_FILE = OUTPUT_DIR / "stats.json"
+PORTRAIT_FILE = ROOT_DIR / "assets" / "generated" / "portrait.png"
 
 # Create output directory if it does not exist
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

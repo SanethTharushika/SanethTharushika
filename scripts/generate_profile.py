@@ -1,4 +1,4 @@
-
+import json
 from pathlib import Path
 from datetime import datetime
 
@@ -6,6 +6,7 @@ from datetime import datetime
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "pins"
 OUTPUT_FILE = OUTPUT_DIR / "profile.svg"
+STATS_FILE = OUTPUT_DIR / "stats.json"
 
 # Create output directory if it does not exist
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -15,6 +16,14 @@ generated_date = datetime.now().strftime("%Y-%m-%d")
 
 
 def generate_profile():
+
+    # Load GitHub statistics
+    stats = {}
+
+    if STATS_FILE.exists():
+        stats = json.loads(
+            STATS_FILE.read_text(encoding="utf-8")
+        )
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
     width="1000" height="680" viewBox="0 0 1000 680">
@@ -234,19 +243,20 @@ def generate_profile():
         [ GITHUB_STATISTICS ]
     </text>
 
-    <g font-family="monospace" text-anchor="middle">
-        <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
-        <text x="170" y="592" fill="#f8fafc" font-size="20">--</text>
+    
+<g font-family="monospace" text-anchor="middle">
+    <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
+    <text x="170" y="592" fill="#f8fafc" font-size="20">{stats.get("repositories", "--")}</text>
 
-        <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
-        <text x="390" y="592" fill="#f8fafc" font-size="20">--</text>
+    <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
+    <text x="390" y="592" fill="#f8fafc" font-size="20">{stats.get("stars", "--")}</text>
 
-        <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
-        <text x="610" y="592" fill="#f8fafc" font-size="20">--</text>
+    <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
+    <text x="610" y="592" fill="#f8fafc" font-size="20">{stats.get("followers", "--")}</text>
 
-        <text x="830" y="570" fill="#64748b" font-size="12">CONTRIBUTIONS</text>
-        <text x="830" y="592" fill="#f8fafc" font-size="20">--</text>
-    </g>
+    <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
+    <text x="830" y="592" fill="#f8fafc" font-size="20">{stats.get("following", "--")}</text>
+</g>
 
     <!-- Footer -->
     <text x="55" y="630"

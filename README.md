@@ -1,14 +1,7 @@
-
 <div align="center">
 
-  <img src="./pins/profile.svg"
+  <img src="./pins/profile.gif"
        width="100%"
-       alt="SanethTharushika Developer Dashboard"/>
-
-  <br/>
-
-  <img src="./assets/generated/terminal.gif"
-       width="90%"
-       alt="Animated Developer Terminal"/>
+       alt="Animated SanethTharushika Developer Dashboard"/>
 
 </div>

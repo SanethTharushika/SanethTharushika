@@ -15,8 +15,10 @@
         <pattern id="grid" width="30" height="30"
             patternUnits="userSpaceOnUse">
             <path d="M 30 0 L 0 0 0 30"
-                fill="none" stroke="#164e63"
-                stroke-width="0.5" opacity="0.3"/>
+                fill="none"
+                stroke="#164e63"
+                stroke-width="0.5"
+                opacity="0.3"/>
         </pattern>
 
         <filter id="glow">
@@ -36,17 +38,19 @@
     <rect width="1000" height="680" fill="url(#background)"/>
     <rect width="1000" height="680" fill="url(#grid)"/>
 
-    <!-- Main terminal window -->
+    <!-- Main window -->
     <rect x="25" y="25" width="950" height="630"
-        rx="16" fill="#07111f"
-        stroke="#164e63" stroke-width="1.5"/>
+        rx="16"
+        fill="#07111f"
+        stroke="#164e63"
+        stroke-width="1.5"/>
 
-    <!-- Terminal header -->
+    <!-- Header -->
     <rect x="25" y="25" width="950" height="48"
-        rx="16" fill="#0f2033"/>
-
-    <path d="M25 57 V73 H975 V57"
+        rx="16"
         fill="#0f2033"/>
+
+    <path d="M25 57 V73 H975 V57" fill="#0f2033"/>
 
     <circle cx="52" cy="49" r="6" fill="#ef4444"/>
     <circle cx="73" cy="49" r="6" fill="#f59e0b"/>
@@ -60,27 +64,29 @@
         SANETH@GITHUB: ~/developer-profile
     </text>
 
-    <!-- Terminal status -->
+    <!-- Session status -->
     <text x="55" y="112"
         fill="#22d3ee"
         font-size="14"
         font-family="monospace">
-        &gt; INITIALIZING DEVELOPER PROFILE...
+        &gt; DEVELOPER PROFILE INITIALIZED
     </text>
 
     <text x="55" y="139"
         fill="#64748b"
         font-size="12"
         font-family="monospace">
-        SYSTEM STATUS: ONLINE
+        TERMINAL SESSION: ACTIVE
     </text>
 
     <circle cx="941" cy="108" r="5"
-        fill="#22c55e" filter="url(#glow)"/>
+        fill="#22c55e"
+        filter="url(#glow)"/>
 
-    <!-- Left profile panel -->
+    <!-- LEFT: Profile panel -->
     <rect x="55" y="165" width="390" height="310"
-        rx="12" fill="#0b1c2e"
+        rx="12"
+        fill="#0b1c2e"
         stroke="#164e63"/>
 
     <text x="80" y="200"
@@ -90,14 +96,12 @@
         [ USER_PROFILE ]
     </text>
 
-    <!-- Custom cyberpunk portrait -->
+    <!-- Portrait -->
     
         <image
             href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAKS0lEQVR4nO3dv4oVZxyA4bOJYArJNnbprSSYTgQLG2/BG0kgJFiFhEC8Ecu0QkghSDpFvAUvYCGFASXpkt2zcNyTM3Pmz/s8XUQ24+zZffnxffPNyfWbtzYA9Hwy9QUAMA0BAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIi6NvhXPL13f/CvCcDZi+fD3gQTAECUAABECQBAlAAARA2/CDz2qgVAxOnIe2pMAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAEDX6URAf9cXvfwz41d4+uDvgVwM42q+v4/8GMwEARAkAQJQAAEQJAEDU9IvAsMNnn174iL778N7tgqGYAACiBAAgSgAAogQAIMoiMDNa4x3871s0hh1MAABRAgAQJQAAUQIAECUAAFF2AXFU+27jmfx/Zx8RK2YCAIgSAIAoAQCIEgCAKIvALHiN9wgcPsGKmQAAogQAIEoAAKIEACBq+iW7tw/uTn0J/H/rW/U9kEXjlLcL//VlAgCIEgCAKAEAiBIAgCgBAIiyhYNdbPKZ+R32ugIOYQIAiBIAgCgBAIgSAIAoi8B1lnkXzckTHMIEABAlAABRAgAQJQAAURaBWyz5Av8yAQBECQBAlAAARAkAQJQAAETZBbQ29vlw9Y+H1wnEmQAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKI8CQxdl58b92xwigkAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACDK+wDWdp47DPiJ8nqAdTMBAEQJAECUAABECQBAlAAARNlDAv/567uf97od13/61u1juUwAAFECABAlAABRAgAQZRGYln2XeQ/8aktfJXYyxLqZAACiBAAgSgAAogQAIMoiMKsy7Brv4Va/SsyimQAAogQAIEoAAKIEACBKAACi7AJi2ea27efA67cpiGMyAQBECQBAlAAARAkAQJRFYGZt6Wu8Kzs6Yuv1AJvN5t2H9xNdCwMwAQBECQBAlAAARAkAQJRFYKZUW+Md+455kJi9mAAAogQAIEoAAKIEACBKAACi7AJiXPb5THu3x94XtHU4hJMhlsUEABAlAABRAgAQJQAAURaBGZIl37lxdAQ7mAAAogQAIEoAAKIEACDKIjD7scy7Jsd/cphZMQEARAkAQJQAAEQJAECUAABE2QW0MFvHr4/Nnp+are/4vpuCvB5gWUwAAFECABAlAABRAgAQZRG4zjIvV/94OChiZUwAAFECABAlAABRAgAQZRG4xZIvo35+tlaJLz+4/u7De9+C+TABAEQJAECUAABECQBAlAAARNkFtDb2+TChrU0+R359BfsyAQBECQBAlAAARAkAQJQlmmWbfMn3zu2H014A571682xWN8TBDzNnAgCIEgCAKAEAiBIAgCiLwAuztap2Mt2VAEtnAgCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgChHQXBULx99OewX/Orp6816/4Fz+9exMiYAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAo7wNYtr9/+HrrT04eP5noWii6/AlkQUwAAFECABAlAABRAgAQZRGYo1r9W85X/w9kTUwAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABR3gew8pd0e0c84326WDoTAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARDkKYuWcDMGAnx9WxgQAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRjoKoP9l/8vjJRNfCHDn7IcUEABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQ5UngOm+NL/Pcb5wJACBKAACiBAAgSgAAogQAIMouIC6wKWjdbPvhPBMAQJQAAEQJAECUAABEWQRmFy+RXzqrvuxgAgCIEgCAKAEAiBIAgCiLwBy2qPj09SF38NWbZ74B5925/fCQG2LJl72YAACiBAAgSgAAogQAIEoAAKLsAuIgLx99ef4/Tx4/cUOPuS3Kth8OYQIAiBIAgCgBAIgSAIAoi8AMyfsDxmbVlwGZAACiBAAgSgAAogQAIMoiMFMuWnpyeK/bBcMyAQBECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBA1LWpL4C0z3/7depLmJezqS+AFBMAQJQAAEQJAECUAABEWQRmXKf37rvFA96usxfP3U+GYgIAiBIAgCgBAIgSAIAoAQCIsguI/djVs6z7b9cQO5gAAKIEACBKAACiBAAgyiIwF1jjTX1DLRHHmQAAogQAIEoAAKIEACDKInCLNV72+jxYJV43EwBAlAAARAkAQJQAAEQJAECUXUBrY58Px/w42Sa0aCYAgCgBAIgSAIAoAQCIsgg8dxZ1mTMvqV80EwBAlAAARAkAQJQAAERZBJ6YNV5SvKR+VkwAAFECABAlAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQ5SiIY3P2A1z9p8NL50dlAgCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgChHQYzLwQ8w4E+QkyGGZQIAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIjyJPDAPPoL4/Fg8LBMAABRAgAQJQAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAEOUoiEM5+wHm89PnrfF7MQEARAkAQJQAAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUoyD24+AHWNBPqJMhdjMBAEQJAECUAABECQBAlAAARAkAQJQAAEQJAECUAABEeRL4Izz6C8vlweDdTAAAUQIAECUAAFECABAlAABRAgAQJQAAUQIAECUAAFECABDlKIhtzn6Azk/32YvnmzATAECUAABECQBAlAAARAkAQJQAAEQJAECUAABECQBAlAAARNWPgnDwA5SdXjwconYyhAkAIEoAAKIEACBKAACiBAAgSgAAogQAIEoAAKIEACAq9ySwR3+BK/5+OFv7g8EmAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiLq2+qMXbvz4y7QXACzUjUt/8uf332xWxAQAECUAAFECABAlAABRwy8Cz+0E7cvLOADr+P12IBMAQJQAAEQJAECUAABECQBA1Mn1m7emvgYAJmACAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIBN0z+A+BN0vbjCdAAAAABJRU5ErkJggg=="
-            x="182"
-            y="227"
-            width="136"
-            height="136"
+            x="182" y="227"
+            width="136" height="136"
             preserveAspectRatio="xMidYMid slice"
             clip-path="url(#portraitClip)"
         />
@@ -134,91 +138,95 @@
         BUILDING • LEARNING • CREATING
     </text>
 
-    <!-- Right system information panel -->
+    <!-- RIGHT: Terminal panel -->
     <rect x="470" y="165" width="475" height="310"
-        rx="12" fill="#0b1c2e"
+        rx="12"
+        fill="#0b1c2e"
         stroke="#164e63"/>
 
     <text x="500" y="200"
         fill="#22d3ee"
         font-size="13"
         font-family="monospace">
-        [ SYSTEM_INFORMATION ]
+        [ TERMINAL_OUTPUT ]
     </text>
 
-    <text x="500" y="245"
-        fill="#64748b"
-        font-size="13"
+    <!-- Terminal command 1 -->
+    <text x="500" y="240"
+        fill="#4ade80"
+        font-size="14"
         font-family="monospace">
-        USERNAME
+        $ whoami
     </text>
 
-    <text x="650" y="245"
+    <text x="520" y="262"
         fill="#f8fafc"
-        font-size="15"
+        font-size="13"
         font-family="monospace">
         SanethTharushika
     </text>
 
-    <text x="500" y="290"
-        fill="#64748b"
+    <!-- Terminal command 2 -->
+    <text x="500" y="295"
+        fill="#4ade80"
+        font-size="14"
+        font-family="monospace">
+        $ role
+    </text>
+
+    <text x="520" y="317"
+        fill="#f8fafc"
         font-size="13"
         font-family="monospace">
-        LOCATION
+        Computer Science Undergraduate
     </text>
 
-    <text x="650" y="290"
-        fill="#f8fafc"
-        font-size="15"
+    <!-- Terminal command 3 -->
+    <text x="500" y="350"
+        fill="#4ade80"
+        font-size="14"
         font-family="monospace">
-        Sri Lanka
+        $ focus
     </text>
 
-    <text x="500" y="335"
-        fill="#64748b"
+    <text x="520" y="372"
+        fill="#f8fafc"
         font-size="13"
-        font-family="monospace">
-        ROLE
-    </text>
-
-    <text x="650" y="335"
-        fill="#f8fafc"
-        font-size="15"
-        font-family="monospace">
-        CS Undergraduate
-    </text>
-
-    <text x="500" y="380"
-        fill="#64748b"
-        font-size="13"
-        font-family="monospace">
-        SPECIALIZATION
-    </text>
-
-    <text x="650" y="380"
-        fill="#f8fafc"
-        font-size="15"
         font-family="monospace">
         Full Stack Development
     </text>
 
-    <text x="500" y="425"
-        fill="#64748b"
-        font-size="13"
-        font-family="monospace">
-        TECH STACK
-    </text>
-
-    <text x="650" y="425"
-        fill="#22d3ee"
+    <!-- Terminal command 4 -->
+    <text x="500" y="405"
+        fill="#4ade80"
         font-size="14"
         font-family="monospace">
-        React • PHP • Python
+        $ stack
     </text>
 
-    <!-- Statistics panel -->
+    <text x="520" y="427"
+        fill="#22d3ee"
+        font-size="13"
+        font-family="monospace">
+        React | PHP | Python
+    </text>
+
+    <!-- Terminal cursor and status -->
+    <rect x="520" y="443" width="9" height="16"
+        fill="#22d3ee"
+        filter="url(#glow)"/>
+
+    <text x="545" y="456"
+        fill="#64748b"
+        font-size="10"
+        font-family="monospace">
+        PROCESS COMPLETED
+    </text>
+
+    <!-- GitHub statistics -->
     <rect x="55" y="500" width="890" height="105"
-        rx="12" fill="#0b1c2e"
+        rx="12"
+        fill="#0b1c2e"
         stroke="#164e63"/>
 
     <text x="80" y="530"

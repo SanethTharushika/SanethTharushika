@@ -1,0 +1,51 @@
+
+name: Update GitHub Profile
+
+on:
+  schedule:
+    # Run every day at 00:00 UTC
+    - cron: "0 0 * * *"
+
+  # Allow manual execution
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install Pillow
+
+      - name: Fetch GitHub statistics
+        run: python scripts/generate_stats.py
+
+      - name: Generate animated profile
+        run: python scripts/generate_animated_profile.py
+
+      - name: Commit updated profile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add pins/stats.json pins/profile.gif
+
+          if git diff --cached --quiet; then
+            echo "No profile changes detected."
+          else
+            git commit -m "chore: update GitHub profile statistics"
+            git push
+          fi

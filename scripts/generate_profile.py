@@ -66,10 +66,10 @@ def generate_profile():
         '''
 
     # Safely format dynamic statistics
-    repositories = escape(str(stats.get("repositories", "--")))
-    stars = escape(str(stats.get("stars", "--")))
-    followers = escape(str(stats.get("followers", "--")))
-    following = escape(str(stats.get("following", "--")))
+    # repositories = escape(str(stats.get("repositories", "--")))
+    # stars = escape(str(stats.get("stars", "--")))
+    # followers = escape(str(stats.get("followers", "--")))
+    # following = escape(str(stats.get("following", "--")))
 
     # Generate SVG
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
@@ -283,32 +283,32 @@ def generate_profile():
         PROCESS COMPLETED
     </text>
 
-    <!-- GitHub statistics -->
-    <rect x="55" y="500" width="890" height="105"
-        rx="12"
-        fill="#0b1c2e"
-        stroke="#164e63"/>
+    # <!-- GitHub statistics -->
+    # <rect x="55" y="500" width="890" height="105"
+    #     rx="12"
+    #     fill="#0b1c2e"
+    #     stroke="#164e63"/>
 
-    <text x="80" y="530"
-        fill="#22d3ee"
-        font-size="13"
-        font-family="monospace">
-        [ GITHUB_STATISTICS ]
-    </text>
+    # <text x="80" y="530"
+    #     fill="#22d3ee"
+    #     font-size="13"
+    #     font-family="monospace">
+    #     [ GITHUB_STATISTICS ]
+    # </text>
 
-    <g font-family="monospace" text-anchor="middle">
-        <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
-        <text x="170" y="592" fill="#f8fafc" font-size="20">{repositories}</text>
+    # <g font-family="monospace" text-anchor="middle">
+    #     <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
+    #     <text x="170" y="592" fill="#f8fafc" font-size="20">{repositories}</text>
 
-        <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
-        <text x="390" y="592" fill="#f8fafc" font-size="20">{stars}</text>
+    #     <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
+    #     <text x="390" y="592" fill="#f8fafc" font-size="20">{stars}</text>
 
-        <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
-        <text x="610" y="592" fill="#f8fafc" font-size="20">{followers}</text>
+    #     <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
+    #     <text x="610" y="592" fill="#f8fafc" font-size="20">{followers}</text>
 
-        <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
-        <text x="830" y="592" fill="#f8fafc" font-size="20">{following}</text>
-    </g>
+    #     <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
+    #     <text x="830" y="592" fill="#f8fafc" font-size="20">{following}</text>
+    # </g>
 
     <!-- Footer -->
     <text x="55" y="630"

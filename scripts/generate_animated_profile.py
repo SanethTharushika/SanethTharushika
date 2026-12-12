@@ -478,13 +478,13 @@ def generate_animation():
             frame.convert("P", palette=Image.Palette.ADAPTIVE)
         )
 
-    # Hold the completed terminal before looping
+    # Hold the completed terminal for 10 seconds before restarting
     final_frame = draw_dashboard(completed_lines).convert(
         "P",
         palette=Image.Palette.ADAPTIVE
     )
 
-    for _ in range(12):
+    for _ in range(111):
         frames.append(final_frame.copy())
 
     # Save animated GIF

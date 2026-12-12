@@ -113,7 +113,7 @@ def generate_profile():
     <rect width="1000" height="680" fill="url(#grid)"/>
 
     <!-- Main window -->
-    <rect x="25" y="25" width="950" height="630"
+    <rect x="25" y="25" width="950" height="535"
         rx="16"
         fill="#07111f"
         stroke="#164e63"
@@ -311,14 +311,14 @@ def generate_profile():
     # </g>
 
     <!-- Footer -->
-    <text x="55" y="630"
+    <text x="55" y="510"
         fill="#475569"
         font-size="11"
         font-family="monospace">
         GENERATED: {generated_date}
     </text>
 
-    <text x="945" y="630"
+    <text x="945" y="510"
         text-anchor="end"
         fill="#22d3ee"
         font-size="11"

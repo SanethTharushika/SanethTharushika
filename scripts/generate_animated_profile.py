@@ -112,7 +112,7 @@ def draw_dashboard(completed_lines, current_command="", current_output=""):
 
     # Main window
     draw.rounded_rectangle(
-        (25, 25, 975, 655),
+        (25, 25, 975, 535),
         radius=16,
         fill="#07111f",
         outline=BORDER,
@@ -339,62 +339,62 @@ def draw_dashboard(completed_lines, current_command="", current_output=""):
             )
 
     # GitHub statistics
-    stats = load_stats()
+    # stats = load_stats()
 
-    draw.rounded_rectangle(
-        (55, 500, 945, 605),
-        radius=12,
-        fill=PANEL,
-        outline=BORDER,
-        width=1
-    )
+    # draw.rounded_rectangle(
+    #     (55, 500, 945, 605),
+    #     radius=12,
+    #     fill=PANEL,
+    #     outline=BORDER,
+    #     width=1
+    # )
 
-    draw.text(
-        (80, 520),
-        "[ GITHUB_STATISTICS ]",
-        font=section_font,
-        fill=CYAN
-    )
+    # draw.text(
+    #     (80, 520),
+    #     "[ GITHUB_STATISTICS ]",
+    #     font=section_font,
+    #     fill=CYAN
+    # )
 
-    stat_items = [
-        ("REPOSITORIES", stats.get("repositories", "--")),
-        ("STARS", stats.get("stars", "--")),
-        ("FOLLOWERS", stats.get("followers", "--")),
-        ("FOLLOWING", stats.get("following", "--"))
-    ]
+    # stat_items = [
+    #     ("REPOSITORIES", stats.get("repositories", "--")),
+    #     ("STARS", stats.get("stars", "--")),
+    #     ("FOLLOWERS", stats.get("followers", "--")),
+    #     ("FOLLOWING", stats.get("following", "--"))
+    # ]
 
-    stat_positions = [170, 390, 610, 830]
+    # stat_positions = [170, 390, 610, 830]
 
-    for (label, value), x in zip(stat_items, stat_positions):
+    # for (label, value), x in zip(stat_items, stat_positions):
 
-        draw.text(
-            (x, 554),
-            label,
-            font=small_font,
-            fill=MUTED,
-            anchor="mm"
-        )
+    #     draw.text(
+    #         (x, 554),
+    #         label,
+    #         font=small_font,
+    #         fill=MUTED,
+    #         anchor="mm"
+    #     )
 
-        draw.text(
-            (x, 581),
-            str(value),
-            font=stat_font,
-            fill=WHITE,
-            anchor="mm"
-        )
+    #     draw.text(
+    #         (x, 581),
+    #         str(value),
+    #         font=stat_font,
+    #         fill=WHITE,
+    #         anchor="mm"
+    #     )
 
     # Footer
     generated_date = datetime.now().strftime("%Y-%m-%d")
 
     draw.text(
-        (55, 625),
+        (55, 510),
         f"GENERATED: {generated_date}",
         font=small_font,
         fill="#475569"
     )
 
     draw.text(
-        (945, 625),
+        (945, 510),
         "[ END OF SESSION ]",
         font=small_font,
         fill=CYAN,

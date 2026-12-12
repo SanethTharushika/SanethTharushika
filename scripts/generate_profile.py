@@ -1,16 +1,16 @@
 
 import base64
-import json
 from pathlib import Path
 from datetime import datetime
-from xml.sax.saxutils import escape
 
-# Project paths
+# --------------------------------------------------
+# PROJECT PATHS
+# --------------------------------------------------
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "pins"
 
 OUTPUT_FILE = OUTPUT_DIR / "profile.svg"
-STATS_FILE = OUTPUT_DIR / "stats.json"
 PORTRAIT_FILE = ROOT_DIR / "assets" / "generated" / "portrait.png"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -18,18 +18,15 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 generated_date = datetime.now().strftime("%Y-%m-%d")
 
 
+# --------------------------------------------------
+# GENERATE PROFILE
+# --------------------------------------------------
+
 def generate_profile():
-
-    # Load GitHub statistics
-    stats = {}
-
-    if STATS_FILE.exists():
-        stats = json.loads(
-            STATS_FILE.read_text(encoding="utf-8")
-        )
 
     # Load portrait
     if PORTRAIT_FILE.exists():
+
         portrait_data = base64.b64encode(
             PORTRAIT_FILE.read_bytes()
         ).decode("utf-8")
@@ -49,7 +46,9 @@ def generate_profile():
             stroke-width="2"
             filter="url(#glow)"/>
         '''
+
     else:
+
         portrait_svg = '''
         <circle cx="250" cy="295" r="68"
             fill="#102d46"
@@ -65,17 +64,15 @@ def generate_profile():
         </text>
         '''
 
-    # Safely format dynamic statistics
-    repositories = escape(str(stats.get("repositories", "--")))
-    stars = escape(str(stats.get("stars", "--")))
-    followers = escape(str(stats.get("followers", "--")))
-    following = escape(str(stats.get("following", "--")))
+    # --------------------------------------------------
+    # GENERATE SVG
+    # --------------------------------------------------
 
-    # Generate SVG
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg"
-    width="1000" height="680" viewBox="0 0 1000 680">
+    width="1000" height="560" viewBox="0 0 1000 560">
 
     <defs>
+
         <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#071426"/>
             <stop offset="100%" stop-color="#020617"/>
@@ -106,14 +103,15 @@ def generate_profile():
         <clipPath id="portraitClip">
             <circle cx="250" cy="295" r="68"/>
         </clipPath>
+
     </defs>
 
     <!-- Background -->
-    <rect width="1000" height="680" fill="url(#background)"/>
-    <rect width="1000" height="680" fill="url(#grid)"/>
+    <rect width="1000" height="560" fill="url(#background)"/>
+    <rect width="1000" height="560" fill="url(#grid)"/>
 
     <!-- Main window -->
-    <rect x="25" y="25" width="950" height="630"
+    <rect x="25" y="25" width="950" height="510"
         rx="16"
         fill="#07111f"
         stroke="#164e63"
@@ -283,42 +281,15 @@ def generate_profile():
         PROCESS COMPLETED
     </text>
 
-    <!-- GitHub statistics -->
-    <rect x="55" y="500" width="890" height="105"
-        rx="12"
-        fill="#0b1c2e"
-        stroke="#164e63"/>
-
-    <text x="80" y="530"
-        fill="#22d3ee"
-        font-size="13"
-        font-family="monospace">
-        [ GITHUB_STATISTICS ]
-    </text>
-
-    <g font-family="monospace" text-anchor="middle">
-        <text x="170" y="570" fill="#64748b" font-size="12">REPOSITORIES</text>
-        <text x="170" y="592" fill="#f8fafc" font-size="20">{repositories}</text>
-
-        <text x="390" y="570" fill="#64748b" font-size="12">STARS</text>
-        <text x="390" y="592" fill="#f8fafc" font-size="20">{stars}</text>
-
-        <text x="610" y="570" fill="#64748b" font-size="12">FOLLOWERS</text>
-        <text x="610" y="592" fill="#f8fafc" font-size="20">{followers}</text>
-
-        <text x="830" y="570" fill="#64748b" font-size="12">FOLLOWING</text>
-        <text x="830" y="592" fill="#f8fafc" font-size="20">{following}</text>
-    </g>
-
     <!-- Footer -->
-    <text x="55" y="630"
+    <text x="55" y="510"
         fill="#475569"
         font-size="11"
         font-family="monospace">
         GENERATED: {generated_date}
     </text>
 
-    <text x="945" y="630"
+    <text x="945" y="510"
         text-anchor="end"
         fill="#22d3ee"
         font-size="11"

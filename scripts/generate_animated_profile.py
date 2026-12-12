@@ -112,7 +112,7 @@ def draw_dashboard(completed_lines, current_command="", current_output=""):
 
     # Main window
     draw.rounded_rectangle(
-        (25, 25, 975, 655),
+        (25, 25, 975, 535),
         radius=16,
         fill="#07111f",
         outline=BORDER,
@@ -387,14 +387,14 @@ def draw_dashboard(completed_lines, current_command="", current_output=""):
     generated_date = datetime.now().strftime("%Y-%m-%d")
 
     draw.text(
-        (55, 625),
+        (55, 510),
         f"GENERATED: {generated_date}",
         font=small_font,
         fill="#475569"
     )
 
     draw.text(
-        (945, 625),
+        (945, 510),
         "[ END OF SESSION ]",
         font=small_font,
         fill=CYAN,

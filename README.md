@@ -1,4 +1,3 @@
-
 <div align="center">
 
   <img src="./pins/profile.gif"
@@ -7,8 +6,9 @@
 
   <br/><br/>
 
-  <img src="./pins/tech_stack.svg"
+  <img src="./pins/tech_stack.svg?v=2"
        width="100%"
        alt="Technology Stack"/>
 
 </div>
+

@@ -2,359 +2,257 @@
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-# --------------------------------------------------
-# PROJECT PATHS
-# --------------------------------------------------
-
+# Project paths
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT_DIR / "pins"
 OUTPUT_FILE = OUTPUT_DIR / "tech_stack.svg"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-
-# --------------------------------------------------
-# DESIGN SETTINGS
-# --------------------------------------------------
-
+# SVG dimensions
 WIDTH = 1000
-HEIGHT = 790
+HEIGHT = 390
 
-CARD_WIDTH = 220
-CARD_HEIGHT = 140
-
-COLUMNS = 4
-GAP_X = 15
-GAP_Y = 15
-
-START_X = (WIDTH - (CARD_WIDTH * COLUMNS + GAP_X * (COLUMNS - 1))) / 2
-START_Y = 120
-
-
-# --------------------------------------------------
-# TECHNOLOGIES
-# --------------------------------------------------
-
-technologies = [
-
-    # FRONTEND
+# Technology categories
+CATEGORIES = [
     {
-        "name": "React",
-        "category": "FRONTEND",
-        "symbol": "RE",
-        "color": "#61DAFB",
-        "description": "UI Development"
+        "name": "FRONTEND",
+        "color": "#22D3EE",
+        "technologies": [
+            ("React", "RE", "#61DAFB"),
+            ("JavaScript", "JS", "#F7DF1E"),
+            ("HTML5", "HT", "#E34F26"),
+            ("CSS3", "CS", "#1572B6"),
+            ("Tailwind CSS", "TW", "#38BDF8"),
+            ("React Native", "RN", "#61DAFB"),
+            ("Vite", "VT", "#A78BFA"),
+        ],
     },
     {
-        "name": "JavaScript",
-        "category": "LANGUAGE",
-        "symbol": "JS",
-        "color": "#F7DF1E",
-        "description": "Programming"
-    },
-    {
-        "name": "HTML5",
-        "category": "FRONTEND",
-        "symbol": "HTML",
-        "color": "#E34F26",
-        "description": "Web Structure"
-    },
-    {
-        "name": "CSS3",
-        "category": "FRONTEND",
-        "symbol": "CSS",
-        "color": "#1572B6",
-        "description": "Web Styling"
-    },
-    {
-        "name": "Tailwind CSS",
-        "category": "FRONTEND",
-        "symbol": "TW",
-        "color": "#38BDF8",
-        "description": "Utility CSS"
-    },
-    {
-        "name": "React Native",
-        "category": "MOBILE",
-        "symbol": "RN",
-        "color": "#61DAFB",
-        "description": "Mobile Development"
-    },
-    {
-        "name": "Vite",
-        "category": "FRONTEND",
-        "symbol": "VT",
-        "color": "#A78BFA",
-        "description": "Build Tool"
-    },
-
-    # BACKEND
-    {
-        "name": "Node.js",
-        "category": "BACKEND",
-        "symbol": "N",
-        "color": "#68A063",
-        "description": "JavaScript Runtime"
-    },
-    {
-        "name": "Express.js",
-        "category": "BACKEND",
-        "symbol": "EX",
+        "name": "BACKEND",
         "color": "#A3E635",
-        "description": "Server Framework"
+        "technologies": [
+            ("Node.js", "ND", "#68A063"),
+            ("Express.js", "EX", "#A3E635"),
+            ("PHP", "PHP", "#A78BFA"),
+            ("Python", "PY", "#FFD43B"),
+        ],
     },
     {
-        "name": "PHP",
-        "category": "BACKEND",
-        "symbol": "PHP",
-        "color": "#A78BFA",
-        "description": "Web Development"
+        "name": "DATABASE",
+        "color": "#FBBF24",
+        "technologies": [
+            ("MongoDB", "MDB", "#47A248"),
+            ("Mongoose", "MG", "#880000"),
+        ],
     },
     {
-        "name": "Python",
-        "category": "LANGUAGE",
-        "symbol": "Py",
-        "color": "#FFD43B",
-        "description": "Programming"
+        "name": "TOOLS",
+        "color": "#C084FC",
+        "technologies": [
+            ("Git", "GT", "#F05032"),
+            ("GitHub", "GH", "#E2E8F0"),
+            ("VS Code", "VS", "#007ACC"),
+        ],
     },
-
-    # DATABASE
-    {
-        "name": "MongoDB",
-        "category": "DATABASE",
-        "symbol": "MDB",
-        "color": "#47A248",
-        "description": "NoSQL Database"
-    },
-    {
-        "name": "Mongoose",
-        "category": "DATABASE",
-        "symbol": "MG",
-        "color": "#880000",
-        "description": "ODM Library"
-    },
-
-    # TOOLS
-    {
-        "name": "Git",
-        "category": "TOOLS",
-        "symbol": "GIT",
-        "color": "#F05032",
-        "description": "Version Control"
-    },
-    {
-        "name": "GitHub",
-        "category": "TOOLS",
-        "symbol": "GH",
-        "color": "#E2E8F0",
-        "description": "Code Hosting"
-    },
-    {
-        "name": "VS Code",
-        "category": "TOOLS",
-        "symbol": "VS",
-        "color": "#007ACC",
-        "description": "Code Editor"
-    }
 ]
 
+# Layout settings
+CATEGORY_X = 45
+TECH_START_X = 185
+ROW_START_Y = 115
+ROW_GAP = 66
 
-# --------------------------------------------------
-# SVG HEADER
-# --------------------------------------------------
+CARD_HEIGHT = 42
+CARD_GAP = 9
 
-svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg"
+
+def card_width(name):
+    """Calculate a compact card width based on the technology name."""
+    return max(82, min(128, 55 + len(name) * 6.2))
+
+
+def generate_svg():
+    svg = []
+
+    svg.append(f'''<svg xmlns="http://www.w3.org/2000/svg"
      width="{WIDTH}"
      height="{HEIGHT}"
      viewBox="0 0 {WIDTH} {HEIGHT}">
 
   <defs>
-
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#071426"/>
-      <stop offset="100%" stop-color="#0B1D32"/>
+      <stop offset="55%" stop-color="#0B1B32"/>
+      <stop offset="100%" stop-color="#06111F"/>
     </linearGradient>
 
-    <pattern id="grid" width="25" height="25"
-             patternUnits="userSpaceOnUse">
-      <path d="M25 0H0V25"
+    <linearGradient id="headerGlow">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+
+    <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 25 0 L 0 0 0 25"
             fill="none"
-            stroke="#16324A"
-            stroke-width="0.7"/>
+            stroke="#164E63"
+            stroke-width="0.6"
+            opacity="0.35"/>
     </pattern>
 
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-
   </defs>
 
   <!-- Background -->
-  <rect width="100%" height="100%" rx="18"
-        fill="url(#background)"/>
+  <rect width="100%" height="100%" rx="18" fill="url(#background)"/>
+  <rect width="100%" height="100%" rx="18" fill="url(#grid)"/>
 
-  <rect width="100%" height="100%" rx="18"
-        fill="url(#grid)" opacity="0.65"/>
-
-  <rect x="2" y="2" width="996" height="786"
+  <!-- Outer border -->
+  <rect x="2" y="2"
+        width="{WIDTH - 4}" height="{HEIGHT - 4}"
         rx="17"
         fill="none"
         stroke="#164E63"
         stroke-width="2"/>
 
   <!-- Header -->
-  <circle cx="30" cy="35" r="5" fill="#22D3EE"/>
+  <rect x="35" y="30" width="4" height="30"
+        rx="2" fill="url(#headerGlow)"/>
 
-  <text x="47" y="41"
-        fill="#22D3EE"
-        font-family="monospace"
-        font-size="20"
-        font-weight="bold">
+  <text x="52" y="49"
+        fill="#67E8F9"
+        font-family="Consolas, monospace"
+        font-size="19"
+        font-weight="bold"
+        letter-spacing="2">
     [ TECH_STACK ]
   </text>
 
-  <text x="970" y="40"
-        fill="#34D399"
-        font-family="monospace"
-        font-size="12"
-        text-anchor="end">
-    ● ACTIVE
-  </text>
-
-  <path d="M25 60 H975"
-        stroke="#164E63"
-        stroke-width="1"/>
-
-  <text x="500" y="91"
-        fill="#94A3B8"
-        font-family="monospace"
-        font-size="12"
-        text-anchor="middle"
-        letter-spacing="3">
+  <text x="52" y="69"
+        fill="#64748B"
+        font-family="Consolas, monospace"
+        font-size="9"
+        letter-spacing="1.5">
     TECHNOLOGIES I WORK WITH
   </text>
-"""
 
+  <circle cx="915" cy="44" r="4" fill="#22C55E" filter="url(#glow)"/>
 
-# --------------------------------------------------
-# GENERATE TECHNOLOGY CARDS
-# --------------------------------------------------
+  <text x="928" y="48"
+        fill="#94A3B8"
+        font-family="Consolas, monospace"
+        font-size="10">
+    ACTIVE
+  </text>
 
-for index, tech in enumerate(technologies):
+  <line x1="35" y1="88" x2="965" y2="88"
+        stroke="#164E63"
+        stroke-width="1"/>
+''')
 
-    column = index % COLUMNS
-    row = index // COLUMNS
+    # Category rows and technology cards
+    for index, category in enumerate(CATEGORIES):
+        row_y = ROW_START_Y + index * ROW_GAP
+        category_color = category["color"]
 
-    x = START_X + column * (CARD_WIDTH + GAP_X)
-    y = START_Y + row * (CARD_HEIGHT + GAP_Y)
+        # Category indicator
+        svg.append(f'''
+  <rect x="{CATEGORY_X}" y="{row_y + 8}"
+        width="3" height="25"
+        rx="1.5"
+        fill="{category_color}"/>
 
-    color = tech["color"]
+  <text x="{CATEGORY_X + 13}" y="{row_y + 24}"
+        fill="{category_color}"
+        font-family="Consolas, monospace"
+        font-size="10"
+        font-weight="bold"
+        letter-spacing="1">
+    {escape(category["name"])}
+  </text>
+''')
 
-    name = escape(tech["name"])
-    category = escape(tech["category"])
-    symbol = escape(tech["symbol"])
-    description = escape(tech["description"])
+        current_x = TECH_START_X
 
-    svg += f"""
-    <g>
+        for name, abbreviation, color in category["technologies"]:
+            width = card_width(name)
 
-      <!-- Card -->
-      <rect x="{x}" y="{y}"
-            width="{CARD_WIDTH}"
-            height="{CARD_HEIGHT}"
-            rx="12"
-            fill="#0B2035"
-            stroke="{color}"
-            stroke-opacity="0.65"
-            stroke-width="1.5"/>
+            svg.append(f'''
+  <!-- {escape(name)} -->
+  <g>
+    <rect x="{current_x}" y="{row_y}"
+          width="{width}" height="{CARD_HEIGHT}"
+          rx="8"
+          fill="#0D2036"
+          stroke="{color}"
+          stroke-width="1"
+          stroke-opacity="0.55"/>
 
-      <!-- Top accent -->
-      <path d="M{x + 15} {y}
-               H{x + CARD_WIDTH - 15}"
-            stroke="{color}"
-            stroke-width="3"
-            filter="url(#glow)"/>
+    <rect x="{current_x + 7}" y="{row_y + 7}"
+          width="27" height="27"
+          rx="6"
+          fill="{color}"
+          fill-opacity="0.13"/>
 
-      <!-- Category -->
-      <text x="{x + CARD_WIDTH / 2}"
-            y="{y + 30}"
-            text-anchor="middle"
-            fill="#64748B"
-            font-family="monospace"
-            font-size="10"
-            letter-spacing="1">
-        {category}
-      </text>
+    <text x="{current_x + 20.5}" y="{row_y + 24}"
+          text-anchor="middle"
+          fill="{color}"
+          font-family="Consolas, monospace"
+          font-size="9"
+          font-weight="bold">
+      {escape(abbreviation)}
+    </text>
 
-      <!-- Technology symbol -->
-      <text x="{x + CARD_WIDTH / 2}"
-            y="{y + 76}"
-            text-anchor="middle"
-            fill="{color}"
-            font-family="Arial, sans-serif"
-            font-size="27"
-            font-weight="bold">
-        {symbol}
-      </text>
+    <text x="{current_x + 41}" y="{row_y + 25}"
+          fill="#E2E8F0"
+          font-family="Arial, sans-serif"
+          font-size="10.5"
+          font-weight="bold">
+      {escape(name)}
+    </text>
+  </g>
+''')
 
-      <!-- Technology name -->
-      <text x="{x + CARD_WIDTH / 2}"
-            y="{y + 105}"
-            text-anchor="middle"
-            fill="#E2E8F0"
-            font-family="Arial, sans-serif"
-            font-size="16"
-            font-weight="bold">
-        {name}
-      </text>
+            current_x += width + CARD_GAP
 
-      <!-- Description -->
-      <text x="{x + CARD_WIDTH / 2}"
-            y="{y + 125}"
-            text-anchor="middle"
-            fill="#94A3B8"
-            font-family="monospace"
-            font-size="10">
-        {description}
-      </text>
-
-    </g>
-    """
-
-
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
-
-svg += """
-  <path d="M25 755 H975"
+    # Footer
+    svg.append(f'''
+  <line x1="35" y1="365" x2="965" y2="365"
         stroke="#164E63"
         stroke-width="1"/>
 
-  <text x="500" y="777"
+  <text x="45" y="380"
+        fill="#475569"
+        font-family="Consolas, monospace"
+        font-size="9">
+    SANETH THARUSHIKA // DEVELOPER PROFILE
+  </text>
+
+  <text x="955" y="380"
+        text-anchor="end"
         fill="#22D3EE"
-        font-family="monospace"
-        font-size="10"
-        text-anchor="middle"
-        letter-spacing="2">
-    [ BUILDING • LEARNING • CREATING ]
+        font-family="Consolas, monospace"
+        font-size="9">
+    16 TECHNOLOGIES
   </text>
 
 </svg>
-"""
+''')
+
+    OUTPUT_FILE.write_text("\n".join(svg), encoding="utf-8")
+
+    print("Tech Stack SVG generated successfully!")
+    print(f"Output: {OUTPUT_FILE}")
+    print(f"Dimensions: {WIDTH} x {HEIGHT}")
+    print("Categories: 4")
+    print("Technologies: 16")
 
 
-# --------------------------------------------------
-# SAVE SVG
-# --------------------------------------------------
-
-OUTPUT_FILE.write_text(svg, encoding="utf-8")
-
-print("Technology stack generated successfully!")
-print(f"Technologies: {len(technologies)}")
-print(f"Output: {OUTPUT_FILE}")
+if __name__ == "__main__":
+    generate_svg()
